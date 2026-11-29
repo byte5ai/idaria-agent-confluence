@@ -1,6 +1,6 @@
 /**
  * Confluence dashboard data source — reads via the shared `confluence.client`
- * service (published by @omadia/integration-confluence). Two views:
+ * service (published by @idaria/integration-confluence). Two views:
  *
  *   - fetchMostFavorited: CQL `ORDER BY favourite DESC` as proxy for
  *     "most read". Atlassian's public CQL has no view-count sort field;
@@ -32,7 +32,7 @@ export interface ConfluencePageSummary {
 /**
  * Minimal contract matching the `search(cql, limit)` method on
  * ConfluenceClient. Declared locally to avoid a hard TS dependency on
- * @omadia/integration-confluence — the runtime dependency is enforced via
+ * @idaria/integration-confluence — the runtime dependency is enforced via
  * manifest `depends_on`.
  */
 export interface ConfluenceSearchClient {

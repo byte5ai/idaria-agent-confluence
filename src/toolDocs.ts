@@ -1,4 +1,4 @@
-import type { ToolRegistrationOptions } from '@omadia/plugin-api';
+import type { ToolRegistrationOptions } from '@idaria/plugin-api';
 
 /**
  * Tool knowledge that used to live in the playbook skill (prompt_partial),

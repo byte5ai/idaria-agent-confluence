@@ -3,7 +3,7 @@ import type {
   NativeToolSpec,
   PluginContext,
   ToolRegistrationOptions,
-} from '@omadia/plugin-api';
+} from '@idaria/plugin-api';
 
 /**
  * Tool-runtime contract (spec 2042 §5.10, ADR-0014): a capability plugin
@@ -12,7 +12,7 @@ import type {
  * to; the calling agent decides when to use them. This plugin has no persona,
  * no system prompt and no model loop of its own.
  *
- * The tools themselves are built by `@omadia/integration-confluence` and
+ * The tools themselves are built by `@idaria/integration-confluence` and
  * published as the `confluence.toolkit` service (a `LocalSubAgentTool[]`).
  * This plugin re-registers them under its own grant, so an operator can give
  * an agent the playbook tools without giving it the whole integration.

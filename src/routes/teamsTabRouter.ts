@@ -1,11 +1,11 @@
 /**
- * Teams-tab surface for the Confluence dashboards (byte5ai/omadia#1620).
+ * Teams-tab surface for the Confluence dashboards (byte5ai/idaria#1620).
  *
  *   <mountPath>/<path>          data-free shell, auth:'public'
  *   <mountPath>/_data/<path>    the dashboard page, auth:'teams-sso'
  *
  * A Teams tab loads its URL as a plain GET without a bearer and without an
- * omadia session cookie, so the page it loads is a shell that renders only a
+ * idaria session cookie, so the page it loads is a shell that renders only a
  * title and a status line. Inside Teams it asks for an SSO token
  * (`authentication.getAuthToken()`), fetches the rendered page from the
  * teams-sso data mount and swaps it in with `document.write`: the page keeps
@@ -15,16 +15,16 @@
  * The kernel serves both prefixes only while the operator grants the
  * `permissions.public_paths` entry `<mountPath>`. The data mount opens for a
  * verified Microsoft Teams SSO token of a tenant member and for nothing
- * else; an omadia session cookie does not open it.
+ * else; an idaria session cookie does not open it.
  *
- * Mirrors the Builder codegen (`renderTeamsTabFile()` in omadia core's
+ * Mirrors the Builder codegen (`renderTeamsTabFile()` in idaria core's
  * `middleware/src/plugins/builder/codegenUiRoute.ts`), plus a fail-closed
  * guard on the data router for cores that predate `'teams-sso'`.
  */
 
 import { Router } from 'express';
 import type { NextFunction, Request, Response } from 'express';
-import { html, htmlDoc, renderRoute, safe } from '@omadia/plugin-ui-helpers';
+import { html, htmlDoc, renderRoute, safe } from '@idaria/plugin-ui-helpers';
 
 const TEAMS_JS_URL =
   'https://res.cdn.office.net/teams-js/2.34.0/js/MicrosoftTeams.min.js';
@@ -56,7 +56,7 @@ export interface TeamsTabRouterOptions {
 function shellScript(dataUrl: string): string {
   return `
     (function () {
-      var status = document.getElementById('omadia-status');
+      var status = document.getElementById('idaria-status');
       var show = function (message) { if (status) status.textContent = message; };
       var sdk = new Promise(function (resolve, reject) {
         var s = document.createElement('script');
@@ -131,7 +131,7 @@ export function createTeamsTabRouters(opts: TeamsTabRouterOptions): {
           title: page.title,
           body: html`
             <main class="max-w-3xl mx-auto p-6">
-              <p id="omadia-status" class="text-sm text-slate-500">Loading…</p>
+              <p id="idaria-status" class="text-sm text-slate-500">Loading…</p>
               <script>${safe(shellScript(dataUrl))}</script>
             </main>
           `,

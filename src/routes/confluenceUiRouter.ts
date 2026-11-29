@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { html, htmlDoc, renderRoute, safe } from '@omadia/plugin-ui-helpers';
-import type { HtmlFragment } from '@omadia/plugin-ui-helpers';
+import { html, htmlDoc, renderRoute, safe } from '@idaria/plugin-ui-helpers';
+import type { HtmlFragment } from '@idaria/plugin-ui-helpers';
 
 import {
   ageInYears,
