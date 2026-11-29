@@ -1,6 +1,6 @@
 {
-  "name": "@omadia/agent-confluence",
-  "version": "0.5.0",
+  "name": "@idaria/agent-confluence",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "main": "dist/plugin.js",
@@ -24,8 +24,8 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "@omadia/plugin-api": "*",
-    "@omadia/plugin-ui-helpers": "*",
+    "@idaria/plugin-api": "*",
+    "@idaria/plugin-ui-helpers": "*",
     "express": "^5.1.0"
   },
   "devDependencies": {
@@ -33,15 +33,15 @@
     "@types/node": "^25.6.0",
     "@types/express": "^5.0.6",
     "express": "^5.1.0",
-    "@omadia/plugin-ui-helpers": "file:../odoo-bot/middleware/packages/harness-ui-helpers"
+    "@idaria/plugin-ui-helpers": "file:../odoo-bot/middleware/packages/harness-ui-helpers"
   },
   "engines": {
     "node": ">=20"
   },
-  "description": "Confluence playbook tools for omadia \u2014 page search/read/write via the shared Confluence integration, writes always save as draft.",
-  "homepage": "https://github.com/byte5ai/omadia-agent-confluence",
+  "description": "Confluence playbook tools for idaria \u2014 page search/read/write via the shared Confluence integration, writes always save as draft.",
+  "homepage": "https://github.com/byte5ai/idaria-agent-confluence",
   "repository": {
     "type": "git",
-    "url": "https://github.com/byte5ai/omadia-agent-confluence.git"
+    "url": "https://github.com/byte5ai/idaria-agent-confluence.git"
   }
 }

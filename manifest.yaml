@@ -2,7 +2,7 @@ schema_version: "1"
 
 # ===========================================================================
 # Confluence playbook — capability plugin of kind `tool` (spec 2042 §5.10,
-# ADR-0014). It owns no credentials: it rides on @omadia/integration-confluence
+# ADR-0014). It owns no credentials: it rides on @idaria/integration-confluence
 # and registers that integration's `confluence.toolkit` tools via
 # ctx.tools.register. No persona and no model loop of its own; the former
 # persona ships as the agent templates below. The id keeps its historical
@@ -10,11 +10,11 @@ schema_version: "1"
 # ===========================================================================
 
 identity:
-  id: "@omadia/agent-confluence"
+  id: "@idaria/agent-confluence"
   kind: "tool"
   domain: "confluence"
   name: "Confluence Playbook Tools"
-  version: "0.5.0"
+  version: "0.6.0"
   description:
     en: "Confluence playbook tools for internal processes, policies, onboarding, OKRs and runbooks: CQL search and page read in the configured space. Read-only by default; with confluence_write_enabled it can also stage pages, updates and comments, always as drafts and only after the user confirmed a preview."
     de: "Confluence-Playbook-Tools für interne Prozesse, Richtlinien, Onboarding, OKRs und Runbooks: CQL-Suche und Seiten lesen im konfigurierten Space. Standardmäßig nur lesend; mit confluence_write_enabled lassen sich zusätzlich Seiten, Änderungen und Kommentare vorbereiten, immer als Entwurf und erst nach Bestätigung einer Vorschau."
@@ -29,19 +29,19 @@ identity:
 compat:
   # 1.78.0: kind `tool`, `agent_templates` and `capabilities[].side_effects`
   # do not load on older cores (spec 2042 §5.10). It also covers 'teams-sso'
-  # (plugin-api 1.51.0, omadia#1620).
+  # (plugin-api 1.51.0, idaria#1620).
   core: ">=1.78.0 <2.0"
   node: ">=20"
 
-# Consumes 'confluence.toolkit' published by @omadia/integration-confluence —
+# Consumes 'confluence.toolkit' published by @idaria/integration-confluence —
 # the tools (confluence_search/get_page/get_children/etc.) this plugin registers.
 depends_on:
-  - "@omadia/integration-confluence"
+  - "@idaria/integration-confluence"
 
-# omadia#839 — both services are resolved via `ctx.services.get` in activate()
+# idaria#839 — both services are resolved via `ctx.services.get` in activate()
 # with an unconditional throw when absent. They are declared under
 # `optional_requires:` rather than `requires:` for one concrete reason: their
-# provider, `@omadia/integration-confluence`, publishes them at runtime via
+# provider, `@idaria/integration-confluence`, publishes them at runtime via
 # `ctx.services.provide` but its manifest still carries `provides: []` (it is
 # outside the scope of this change and ships from its own repo). A `requires:`
 # entry naming an undeclared capability is permanently unresolved, and an
@@ -50,7 +50,7 @@ depends_on:
 # service gate asks for without a resolver edge; `depends_on` above still
 # guarantees the integration activates first, and this agent's own
 # `services.get` null-check stays the failure mode if the toolkit is genuinely
-# absent. Retires the `@omadia/agent-confluence` row in
+# absent. Retires the `@idaria/agent-confluence` row in
 # `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`.
 optional_requires:
   - "confluence.client@1"
@@ -135,10 +135,10 @@ permissions:
     outbound: []
   filesystem:
     scratch: false
-  # byte5ai/omadia#1620 — Teams-tab surface: a data-free shell ('public') and
+  # byte5ai/idaria#1620 — Teams-tab surface: a data-free shell ('public') and
   # the dashboards behind the kernel's 'teams-sso' mode, both under this one
   # entry. Served only after the operator grants it. The browser pages at
-  # /p/agent-confluence/<page> stay behind the omadia session.
+  # /p/agent-confluence/<page> stay behind the idaria session.
   public_paths:
     - "/p/agent-confluence/teams"
 
@@ -194,7 +194,7 @@ agent_templates:
         message in plain words, at most twice, and never try a write as a
         workaround.
     capabilities:
-      - "@omadia/agent-confluence"
+      - "@idaria/agent-confluence"
 
   - id: "playbook-assistant-de"
     name: "Playbook-Assistent"
@@ -238,4 +238,4 @@ agent_templates:
         Confluence-Meldung in einfachen Worten, höchstens zweimal, und
         versuche nie einen Schreibzugriff als Umweg.
     capabilities:
-      - "@omadia/agent-confluence"
+      - "@idaria/agent-confluence"

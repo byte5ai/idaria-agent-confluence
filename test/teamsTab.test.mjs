@@ -1,4 +1,4 @@
-// Teams-tab surface (byte5ai/omadia#1620). Runs against `dist/` — `npm test`
+// Teams-tab surface (byte5ai/idaria#1620). Runs against `dist/` — `npm test`
 // builds first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

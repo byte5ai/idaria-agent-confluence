@@ -1,10 +1,21 @@
 # Changelog
 
+## 0.6.0
+
+<!-- rebrand-keep:start -->
+### Product rename omadia -> idaria
+
+- The plugin id is now `@idaria/agent-confluence` (was `@omadia/agent-confluence`). Hard cut, no alias for the old id.
+- `depends_on` names `@idaria/integration-confluence` (was `@omadia/integration-confluence`, needs >= 0.8.0); the agent-template capabilities and the peer/dev dependencies (`@idaria/plugin-api`, `@idaria/plugin-ui-helpers`) follow.
+- The Teams tab DOM id `omadia-status` is now `idaria-status`.
+<!-- rebrand-keep:end -->
+- Unchanged: tools, permissions, Teams tab paths, behaviour.
+
 ## 0.5.0
 
 - Capability plugin instead of a sub-agent (spec 2042 §5.10, ADR-0014,
-  byte5ai/omadia#2053): `identity.kind` is now `tool` (no own credentials; it
-  rides on `@omadia/integration-confluence`). The plugin id is unchanged.
+  byte5ai/idaria#2053): `identity.kind` is now `tool` (no own credentials; it
+  rides on `@idaria/integration-confluence`). The plugin id is unchanged.
 - `activate` registers every tool of the `confluence.toolkit` service with
   `ctx.tools.register` and returns `{ close }`; it no longer returns a
   `toolkit` for a sub-agent. Tool names are unchanged.
@@ -23,11 +34,11 @@
   with the skills.
 - No model access and no network of its own: the plugin makes no `fetch` and
   uses no SDK; all Confluence traffic runs in the integration.
-- Publish only after the S3a kernel (byte5ai/omadia#2140) runs on Fly.
+- Publish only after the S3a kernel (byte5ai/idaria#2140) runs on Fly.
 
 ## 0.4.0
 
-- Teams tabs work again after omadia core #1596 (byte5ai/omadia#1620). The
+- Teams tabs work again after idaria core #1596 (byte5ai/idaria#1620). The
   dashboards are now mounted three times:
 
   | Path | Auth | Content |
@@ -53,7 +64,7 @@
 
 ## 0.3.4
 
-- The playbook no longer hard-codes the space key `HOME` (byte5ai/omadia#1493).
+- The playbook no longer hard-codes the space key `HOME` (byte5ai/idaria#1493).
   The integration scopes every tool call to the space the operator configured,
   so the prompt now speaks of "the configured space" and tells the agent to take
   the real key from the `confluence_search` tool description and the name from
@@ -61,12 +72,12 @@
   other spaces, the "outside this space" hint and the link fallback (links are
   built from `_links.base` + `_links.webui`, never from a guessed host or key).
 - Drop the dead managed-agent runtime from the playbook
-  (byte5ai/omadia-agent-confluence#3): the Connection / Authentication / HTTP
+  (byte5ai/idaria-agent-confluence#3): the Connection / Authentication / HTTP
   error sections, curl recipes and the bash tag-stripping snippet are replaced
   by a short proxy paragraph and tool-call recipes, and the runtime note no
   longer has to tell the model to ignore them.
 - Recipes include `type = page ORDER BY lastmodified DESC`; this needs
-  `@omadia/integration-confluence` >= 0.3.4 (byte5ai/omadia#1504). A 400 from
+  `@idaria/integration-confluence` >= 0.3.4 (byte5ai/idaria#1504). A 400 from
   Confluence now carries its reason, and the playbook tells the agent to fix
   the CQL from it.
 - `npm test` runs `scripts/check-skills.mjs`, which fails on a hard-coded
@@ -75,11 +86,11 @@
 ## 0.3.3
 
 - Declare `confluence.client@1` and `confluence.toolkit@1` under
-  `optional_requires:` (omadia#839). Both are resolved via `ctx.services.get`
+  `optional_requires:` (idaria#839). Both are resolved via `ctx.services.get`
   in activate() with an unconditional throw when absent, but their provider
-  `@omadia/integration-confluence` still ships `provides: []`, so a `requires:`
+  `@idaria/integration-confluence` still ships `provides: []`, so a `requires:`
   entry would be permanently unresolved and drop this agent from the eligible
   set. `optional_requires:` grants the same declaration the service gate asks
   for without a resolver edge; `depends_on` still orders the integration first.
-  Retires the `@omadia/agent-confluence` row in
+  Retires the `@idaria/agent-confluence` row in
   `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`.
