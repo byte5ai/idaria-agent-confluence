@@ -30,7 +30,9 @@ compat:
   # 1.78.0: kind `tool`, `agent_templates` and `capabilities[].side_effects`
   # do not load on older cores (spec 2042 §5.10). It also covers 'teams-sso'
   # (plugin-api 1.51.0, idaria#1620).
-  core: ">=1.78.0 <2.0"
+  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is
+  # the first version on npm. (Earlier lower bound: 1.78.0.)
+  core: ">=1.120.0 <2.0"
   node: ">=20"
 
 # Consumes 'confluence.toolkit' published by @idaria/integration-confluence —
