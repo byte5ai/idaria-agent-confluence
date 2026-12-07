@@ -54,18 +54,14 @@ Two dashboards (`most-read`, `oldest`) of the configured space:
 ## Build, typecheck
 
 ```bash
-npm install
+npm ci
 npm run typecheck   # tsc --noEmit
 npm run build        # tsc
 npm test             # tsc + node --test
 npm run package      # out/<id>-<version>.zip
 ```
 
-`@idaria/plugin-api` is a **peer dependency**, provided by the idaria host at
-runtime. `@idaria/plugin-ui-helpers` is additionally linked as a `file:`
-devDependency (imported at the value level, not just typed) so local
-typechecking and builds are green standalone — see `paths` in
-`tsconfig.json`, which assumes a sibling `odoo-bot` checkout.
+`npm ci` is the whole setup: `@idaria/plugin-api` and `@idaria/plugin-ui-helpers` come from npm, pinned exactly in `devDependencies`; no idaria checkout is needed. The `@idaria/plugin-api` version is also the lower bound of `compat.core` in `manifest.yaml`; packaging fails if they differ, so raise both together. At runtime the idaria host provides these packages.
 
 ## Manifest
 
