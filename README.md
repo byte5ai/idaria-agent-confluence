@@ -16,15 +16,15 @@ built on `@idaria/integration-confluence`.
 
 ## How it works
 
-A capability plugin of kind `tool` (spec 2042 §5.10): it owns no credentials and
-no persona. `src/plugin.ts` takes the tools the Confluence integration
+A capability plugin of kind `tool` (spec 2042 §5.10): it owns no secrets and
+no personality. `src/plugin.ts` takes the tools the Confluence integration
 publishes as the `confluence.toolkit` service and registers each one with
 `ctx.tools.register` (`src/registerTools.ts`); the kernel offers them to the
-agents the operator granted this plugin to. The knowledge that used to be the
+agents the administrator granted this plugin to. The knowledge that used to be the
 playbook skill (CQL patterns, `expand` whitelist, answer rules, the two-phase
 write flow) now sits in the tool descriptions (`src/toolDocs.ts`) and in
-`playbook.when_to_use`. The former persona ships as two inactive agent
-templates (English and German) in `manifest.yaml`; an operator turns one into
+`playbook.when_to_use`. The former personality ships as two inactive agent
+templates (English and German) in `manifest.yaml`; an administrator turns one into
 an agent in the Agent Builder.
 
 Tools: `confluence_search`, `confluence_get_page`,
@@ -36,7 +36,7 @@ Tools: `confluence_search`, `confluence_get_page`,
 `side_effects` entry in the manifest. The dashboards below stay part of the
 plugin.
 
-Needs idaria core >= 1.78.0 (kind `tool`, `agent_templates`).
+Needs idaria kernel >= 1.78.0 (kind `tool`, `agent_templates`).
 
 ## Dashboards and Teams tabs
 
@@ -46,7 +46,7 @@ Two dashboards (`most-read`, `oldest`) of the configured space:
 - Teams tab: `/p/agent-confluence/teams/<page>`, a data-free shell that loads
   the page from `/p/agent-confluence/teams/_data/<page>` with the tab's Teams
   SSO token (kernel `auth: 'teams-sso'`, byte5ai/idaria#1620). Needs idaria
-  core with `@idaria/plugin-api` >= 1.51.0 and the operator's grant of the
+  kernel with `@idaria/plugin-api` >= 1.51.0 and the administrator's grant of the
   `permissions.public_paths` entry `/p/agent-confluence/teams`. Every tenant
   member can open it, so it shows only what the configured space may show to
   the whole tenant.

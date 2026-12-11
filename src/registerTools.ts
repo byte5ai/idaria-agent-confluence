@@ -8,13 +8,13 @@ import type {
 /**
  * Tool-runtime contract (spec 2042 §5.10, ADR-0014): a capability plugin
  * registers each tool with the kernel via `ctx.tools.register(spec, handler)`.
- * The kernel offers the tools to the agents the operator granted this plugin
- * to; the calling agent decides when to use them. This plugin has no persona,
+ * The kernel offers the tools to the agents the administrator granted this plugin
+ * to; the calling agent decides when to use them. This plugin has no personality,
  * no system prompt and no model loop of its own.
  *
  * The tools themselves are built by `@idaria/integration-confluence` and
  * published as the `confluence.toolkit` service (a `LocalSubAgentTool[]`).
- * This plugin re-registers them under its own grant, so an operator can give
+ * This plugin re-registers them under its own grant, so an administrator can give
  * an agent the playbook tools without giving it the whole integration.
  */
 
