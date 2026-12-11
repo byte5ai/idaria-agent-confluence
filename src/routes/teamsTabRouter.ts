@@ -12,14 +12,14 @@
  * its own scripts, its `<meta refresh>` reloads the shell (and so fetches a
  * fresh token), and relative URLs resolve against the shell's location.
  *
- * The kernel serves both prefixes only while the operator grants the
+ * The kernel serves both prefixes only while the administrator grants the
  * `permissions.public_paths` entry `<mountPath>`. The data mount opens for a
  * verified Microsoft Teams SSO token of a tenant member and for nothing
  * else; an idaria session cookie does not open it.
  *
- * Mirrors the Builder codegen (`renderTeamsTabFile()` in idaria core's
+ * Mirrors the Builder codegen (`renderTeamsTabFile()` in the idaria kernel's
  * `middleware/src/plugins/builder/codegenUiRoute.ts`), plus a fail-closed
- * guard on the data router for cores that predate `'teams-sso'`.
+ * guard on the data router for kernels that predate `'teams-sso'`.
  */
 
 import { Router } from 'express';

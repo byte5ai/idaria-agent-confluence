@@ -2,10 +2,10 @@ schema_version: "1"
 
 # ===========================================================================
 # Confluence playbook — capability plugin of kind `tool` (spec 2042 §5.10,
-# ADR-0014). It owns no credentials: it rides on @idaria/integration-confluence
+# ADR-0014). It owns no secrets: it rides on @idaria/integration-confluence
 # and registers that integration's `confluence.toolkit` tools via
-# ctx.tools.register. No persona and no model loop of its own; the former
-# persona ships as the agent templates below. The id keeps its historical
+# ctx.tools.register. No personality and no model loop of its own; the former
+# personality ships as the agent templates below. The id keeps its historical
 # `agent-` prefix because installed instances reference it.
 # ===========================================================================
 
@@ -28,7 +28,7 @@ identity:
 
 compat:
   # 1.78.0: kind `tool`, `agent_templates` and `capabilities[].side_effects`
-  # do not load on older cores (spec 2042 §5.10). It also covers 'teams-sso'
+  # do not load on older kernels (spec 2042 §5.10). It also covers 'teams-sso'
   # (plugin-api 1.51.0, idaria#1620).
   # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is
   # the first version on npm. (Earlier lower bound: 1.78.0.)
@@ -47,10 +47,10 @@ depends_on:
 # `ctx.services.provide` but its manifest still carries `provides: []` (it is
 # outside the scope of this change and ships from its own repo). A `requires:`
 # entry naming an undeclared capability is permanently unresolved, and an
-# unresolved `requires:` drops this agent from the eligible set — it would
+# unresolved `requires:` drops this plugin from the eligible set — it would
 # never activate. `optional_requires:` grants exactly the declaration the
 # service gate asks for without a resolver edge; `depends_on` above still
-# guarantees the integration activates first, and this agent's own
+# guarantees the integration activates first, and this plugin's own
 # `services.get` null-check stays the failure mode if the toolkit is genuinely
 # absent. Retires the `@idaria/agent-confluence` row in
 # `STANDALONE_LEGACY_SERVICE_GRANTS_2026_08_20`.
@@ -139,7 +139,7 @@ permissions:
     scratch: false
   # byte5ai/idaria#1620 — Teams-tab surface: a data-free shell ('public') and
   # the dashboards behind the kernel's 'teams-sso' mode, both under this one
-  # entry. Served only after the operator grants it. The browser pages at
+  # entry. Served only after the administrator grants it. The browser pages at
   # /p/agent-confluence/<page> stay behind the idaria session.
   public_paths:
     - "/p/agent-confluence/teams"
@@ -151,8 +151,8 @@ ui:
   commands: []
   dashboard_cards: []
 
-# Inactive presets (spec 2042 §5.10): the former persona of this package. An
-# operator turns a template into an agent in the Agent Builder and grants the
+# Inactive presets (spec 2042 §5.10): the former personality of this package. An
+# administrator turns a template into an agent in the Agent Builder and grants the
 # suggested capabilities there; installing this plugin creates no agent and
 # grants nothing. One template per language.
 agent_templates:
@@ -236,7 +236,7 @@ agent_templates:
         das Ergebnis ein Entwurf ist, der in Confluence geprüft und
         veröffentlicht werden muss. Löschen, Verschieben und Labeln ist nicht
         möglich. Ohne Schreib-Tools bist du strikt lesend.
-      - Gib nie Geheimnisse oder Tokens aus. Bei Fehlern berichte die
+      - Gib nie Secrets oder Tokens aus. Bei Fehlern berichte die
         Confluence-Meldung in einfachen Worten, höchstens zweimal, und
         versuche nie einen Schreibzugriff als Umweg.
     capabilities:

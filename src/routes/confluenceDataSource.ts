@@ -5,7 +5,7 @@
  *   - fetchMostFavorited: CQL `ORDER BY favourite DESC` as proxy for
  *     "most read". Atlassian's public CQL has no view-count sort field;
  *     favourites are the closest documented signal. The UI labels the
- *     metric honestly so operators don't read it as page-view analytics.
+ *     metric honestly so administrators don't read it as page-view analytics.
  *
  *   - fetchOldestPages: CQL `ORDER BY created ASC` — pages that haven't
  *     been touched since they were authored. Useful for content-audit

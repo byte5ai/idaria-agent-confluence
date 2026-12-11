@@ -6,6 +6,7 @@
 - Build: `@idaria/plugin-api` and `@idaria/plugin-ui-helpers` from npm (exact devDependencies, ADR 0405); no idaria checkout needed. Packaging fails if the plugin-api version and the `compat.core` lower bound differ.
 - Rollout: `compat.core` is now `>=1.120.0 <2.0`, so the next release installs only on idaria core v0.271.1 or newer. idaria.byte5.net runs v0.267, so publish to the Hub only after its next deploy.
 - The `package.json` inside the ZIP carries no `devDependencies` (ADR 0405 §7).
+- Texts: README, manifest comments, code comments and two activation error messages use the words of the binding glossary (`docs/terminology.md` in byte5ai/idaria): administrator, kernel, secret, personality, helper; the German agent template says "Secrets". Code names are unchanged. No version bump.
 
 ## 0.6.0
 
