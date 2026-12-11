@@ -3,7 +3,7 @@
  * ADR-0014).
  *
  * The integration publishes a complete `confluence.toolkit`
- * (LocalSubAgentTool[]). This plugin registers every tool of it via
+ * (LocalHelperTool[]). This plugin registers every tool of it via
  * `ctx.tools.register` (`registerTools.ts`) and returns `{ close }`. It has no
  * personality, no system prompt and no helper: the former personality ships as
  * agent templates in manifest.yaml, the tool knowledge is in the descriptions.
@@ -14,7 +14,7 @@
  * kernel's `auth: 'teams-sso'` mode (byte5ai/idaria#1620).
  */
 
-import type { LocalSubAgentTool, PluginContext } from '@idaria/plugin-api';
+import type { LocalHelperTool, PluginContext } from '@idaria/plugin-api';
 
 import { CONFLUENCE_TOOL_DOCS, CONFLUENCE_TOOL_OPTIONS } from './toolDocs.js';
 import { registerToolkitTools } from './registerTools.js';
@@ -44,7 +44,7 @@ export interface ConfluenceHandle {
 export async function activate(ctx: PluginContext): Promise<ConfluenceHandle> {
   ctx.log('activating confluence playbook tools');
 
-  const tools = ctx.services.get<LocalSubAgentTool[]>(TOOLKIT_SERVICE);
+  const tools = ctx.services.get<LocalHelperTool[]>(TOOLKIT_SERVICE);
   if (!tools || tools.length === 0) {
     throw new Error(
       `agent-confluence: required service '${TOOLKIT_SERVICE}' not published or empty — @idaria/integration-confluence must be active before this plugin (declared in depends_on).`,

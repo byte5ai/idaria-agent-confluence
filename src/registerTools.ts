@@ -1,5 +1,5 @@
 import type {
-  LocalSubAgentTool,
+  LocalHelperTool,
   NativeToolSpec,
   PluginContext,
   ToolRegistrationOptions,
@@ -13,7 +13,7 @@ import type {
  * no system prompt and no model loop of its own.
  *
  * The tools themselves are built by `@idaria/integration-confluence` and
- * published as the `confluence.toolkit` service (a `LocalSubAgentTool[]`).
+ * published as the `confluence.toolkit` service (a `LocalHelperTool[]`).
  * This plugin re-registers them under its own grant, so an administrator can give
  * an agent the playbook tools without giving it the whole integration.
  */
@@ -37,7 +37,7 @@ export interface RegisterToolkitOptions {
  */
 export function registerToolkitTools(
   ctx: PluginContext,
-  tools: readonly LocalSubAgentTool[],
+  tools: readonly LocalHelperTool[],
   opts: RegisterToolkitOptions = {},
 ): () => void {
   const disposers = tools.map((tool) => {
