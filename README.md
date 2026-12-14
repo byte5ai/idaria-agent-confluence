@@ -45,8 +45,8 @@ Two dashboards (`most-read`, `oldest`) of the configured space:
 - Browser: `/p/agent-confluence/<page>`, behind the idaria session.
 - Teams tab: `/p/agent-confluence/teams/<page>`, a data-free shell that loads
   the page from `/p/agent-confluence/teams/_data/<page>` with the tab's Teams
-  SSO token (kernel `auth: 'teams-sso'`, byte5ai/idaria#1620). Needs idaria
-  kernel with `@idaria/plugin-api` >= 1.51.0 and the administrator's grant of the
+  SSO token (kernel `auth: 'teams-sso'`, byte5ai/idaria#1620). Needs an idaria
+  kernel of the 2.x line and the administrator's grant of the
   `permissions.public_paths` entry `/p/agent-confluence/teams`. Every tenant
   member can open it, so it shows only what the configured space may show to
   the whole tenant.

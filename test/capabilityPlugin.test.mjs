@@ -1,5 +1,5 @@
 // Capability-plugin contract (spec 2042 §5.10): tools go through
-// ctx.tools.register, the manifest has no persona surface, every registered
+// ctx.tools.register, the manifest has no personality surface, every registered
 // tool has a side_effects entry. Runs against `dist/` — `npm test` builds first.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,7 +48,7 @@ test('registers every toolkit tool, appends docs, normalizes results, disposes',
   assert.equal(registered.length, 0);
 });
 
-test('manifest is a capability plugin: kind tool, no persona surface, templates en + de', () => {
+test('manifest is a capability plugin: kind tool, no personality surface, templates en + de', () => {
   assert.match(manifest, /^\s{2}kind: "tool"/m);
   assert.doesNotMatch(manifest, /prompt_partial|^\s*persona:|system_prompt|^llm:/m);
   assert.doesNotMatch(manifest, /^\s{2}memory:/m);

@@ -18,7 +18,7 @@
  * else; an idaria session cookie does not open it.
  *
  * Mirrors the Builder codegen (`renderTeamsTabFile()` in the idaria kernel's
- * `middleware/src/plugins/builder/codegenUiRoute.ts`), plus a fail-closed
+ * `kernel/src/plugins/builder/codegenUiRoute.ts`), plus a fail-closed
  * guard on the data router for kernels that predate `'teams-sso'`.
  */
 
@@ -101,9 +101,9 @@ function shellScript(dataUrl: string): string {
 
 /**
  * Fail-closed guard: the kernel sets `req.teamsSsoUser` only after it has
- * verified the Teams SSO token. A core that does not know `'teams-sso'`
+ * verified the Teams SSO token. A kernel that does not know `'teams-sso'`
  * never sets it, so the data stays behind a 401 there instead of falling
- * back to whatever that core does with an unknown auth mode.
+ * back to whatever that kernel does with an unknown auth mode.
  */
 export function requireTeamsSsoUser(
   req: Request,
