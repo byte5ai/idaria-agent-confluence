@@ -3,7 +3,7 @@ import type { ToolRegistrationOptions } from '@idaria/plugin-api';
 /**
  * Tool knowledge that used to live in the playbook skill (prompt_partial),
  * now appended to the tool descriptions the calling agent sees (spec 2042
- * §5.10). The persona and tone are NOT here: they ship as agent templates.
+ * §5.10). The personality and tone are NOT here: they ship as agent templates.
  */
 export const CONFLUENCE_TOOL_DOCS: Readonly<Record<string, string>> = {
   confluence_search: [

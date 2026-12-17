@@ -28,7 +28,7 @@ const RESULTS_LIMIT = 25;
 
 /**
  * Plugin-served Confluence dashboards. Mount under `/p/agent-confluence`
- * via ctx.routes.register; the operator pins them as Teams Tabs (or opens
+ * via ctx.routes.register; the administrator pins them as Teams Tabs (or opens
  * them in a browser, same URL).
  *
  * Each route SSR-fetches its data from Confluence on every request. With

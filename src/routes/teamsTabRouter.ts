@@ -12,14 +12,14 @@
  * its own scripts, its `<meta refresh>` reloads the shell (and so fetches a
  * fresh token), and relative URLs resolve against the shell's location.
  *
- * The kernel serves both prefixes only while the operator grants the
+ * The kernel serves both prefixes only while the administrator grants the
  * `permissions.public_paths` entry `<mountPath>`. The data mount opens for a
  * verified Microsoft Teams SSO token of a tenant member and for nothing
  * else; an idaria session cookie does not open it.
  *
- * Mirrors the Builder codegen (`renderTeamsTabFile()` in idaria core's
- * `middleware/src/plugins/builder/codegenUiRoute.ts`), plus a fail-closed
- * guard on the data router for cores that predate `'teams-sso'`.
+ * Mirrors the Builder codegen (`renderTeamsTabFile()` in the idaria kernel's
+ * `kernel/src/plugins/builder/codegenUiRoute.ts`), plus a fail-closed
+ * guard on the data router for kernels that predate `'teams-sso'`.
  */
 
 import { Router } from 'express';
@@ -101,9 +101,9 @@ function shellScript(dataUrl: string): string {
 
 /**
  * Fail-closed guard: the kernel sets `req.teamsSsoUser` only after it has
- * verified the Teams SSO token. A core that does not know `'teams-sso'`
+ * verified the Teams SSO token. A kernel that does not know `'teams-sso'`
  * never sets it, so the data stays behind a 401 there instead of falling
- * back to whatever that core does with an unknown auth mode.
+ * back to whatever that kernel does with an unknown auth mode.
  */
 export function requireTeamsSsoUser(
   req: Request,

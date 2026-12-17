@@ -3,18 +3,18 @@
  * ADR-0014).
  *
  * The integration publishes a complete `confluence.toolkit`
- * (LocalSubAgentTool[]). This plugin registers every tool of it via
+ * (LocalHelperTool[]). This plugin registers every tool of it via
  * `ctx.tools.register` (`registerTools.ts`) and returns `{ close }`. It has no
- * persona, no system prompt and no sub-agent: the former persona ships as
+ * personality, no system prompt and no helper: the former personality ships as
  * agent templates in manifest.yaml, the tool knowledge is in the descriptions.
  *
- * v0.2.0 adds two operator-facing dashboards (Hub-/Teams-Tabs) that
+ * v0.2.0 adds two administrator-facing dashboards (Hub-/Teams-Tabs) that
  * surface the configured Space's most-favourited and oldest pages — both
  * SSR, refreshed every 2 h. v0.4.0 serves them to Teams tabs through the
  * kernel's `auth: 'teams-sso'` mode (byte5ai/idaria#1620).
  */
 
-import type { LocalSubAgentTool, PluginContext } from '@idaria/plugin-api';
+import type { LocalHelperTool, PluginContext } from '@idaria/plugin-api';
 
 import { CONFLUENCE_TOOL_DOCS, CONFLUENCE_TOOL_OPTIONS } from './toolDocs.js';
 import { registerToolkitTools } from './registerTools.js';
@@ -44,10 +44,10 @@ export interface ConfluenceHandle {
 export async function activate(ctx: PluginContext): Promise<ConfluenceHandle> {
   ctx.log('activating confluence playbook tools');
 
-  const tools = ctx.services.get<LocalSubAgentTool[]>(TOOLKIT_SERVICE);
+  const tools = ctx.services.get<LocalHelperTool[]>(TOOLKIT_SERVICE);
   if (!tools || tools.length === 0) {
     throw new Error(
-      `agent-confluence: required service '${TOOLKIT_SERVICE}' not published or empty — @idaria/integration-confluence must be active before this agent (declared in depends_on).`,
+      `agent-confluence: required service '${TOOLKIT_SERVICE}' not published or empty — @idaria/integration-confluence must be active before this plugin (declared in depends_on).`,
     );
   }
 
@@ -67,14 +67,14 @@ export async function activate(ctx: PluginContext): Promise<ConfluenceHandle> {
   const client = ctx.services.get<ConfluenceSearchClient>(CLIENT_SERVICE);
   if (!client) {
     throw new Error(
-      `agent-confluence: required service '${CLIENT_SERVICE}' not published — @idaria/integration-confluence must publish ConfluenceClient before this agent.`,
+      `agent-confluence: required service '${CLIENT_SERVICE}' not published — @idaria/integration-confluence must publish ConfluenceClient before this plugin.`,
     );
   }
   const uiRouter = createConfluenceUiRouter({
     client,
     log: (...args) => ctx.log(...args),
   });
-  // Browser pages for operators: behind the idaria session (#1596). Spelled
+  // Browser pages for administrators: behind the idaria session (#1596). Spelled
   // out so nobody "fixes" a 401 inside a Teams tab by flipping this mount.
   const disposeRoute = ctx.routes.register(ROUTE_PREFIX, uiRouter, {
     auth: 'session',
@@ -82,7 +82,7 @@ export async function activate(ctx: PluginContext): Promise<ConfluenceHandle> {
 
   // Teams tabs (byte5ai/idaria#1620): a data-free shell ('public') loads the
   // same pages from the 'teams-sso' data mount with the tab's SSO token.
-  // Both prefixes sit under the ONE declared, operator-granted public path
+  // Both prefixes sit under the ONE declared, administrator-granted public path
   // `/p/agent-confluence/teams`; without the grant neither is served.
   const teamsTab = createTeamsTabRouters({
     mountPath: TEAMS_TAB_PREFIX,
