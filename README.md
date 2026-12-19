@@ -36,7 +36,7 @@ Tools: `confluence_search`, `confluence_get_page`,
 `side_effects` entry in the manifest. The dashboards below stay part of the
 plugin.
 
-Needs an idaria kernel of the 2.x line (plugin-api 2.4.0 or newer, the glossary code names).
+Needs an idaria kernel of the 2.x line (plugin-api 2.6.0 or newer, the glossary code names).
 
 ## Dashboards and Teams tabs
 

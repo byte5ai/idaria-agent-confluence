@@ -2,7 +2,7 @@
 
 ## 0.7.0
 
-- Breaking (0.7.0): follows the kernel's glossary code names (byte5ai/idaria#2978). `compat.core` is `>=2.4.0 <3.0`, so this version installs only on idaria kernel 2.x; a 1.x kernel refuses it. Builds against `@idaria/plugin-api` 2.4.0 (the API of the first kernel release with those names) and `@idaria/plugin-ui-helpers` 0.2.2 (exact devDependencies). The toolkit type `LocalSubAgentTool` is `LocalHelperTool`. Tools, keys and behaviour are unchanged.
+- Breaking (0.7.0): follows the kernel's glossary code names (byte5ai/idaria#2978). `compat.core` is `>=2.6.0 <3.0`, so this version installs only on idaria kernel 2.x; a 1.x kernel refuses it. Builds against `@idaria/plugin-api` 2.6.0 (the API of the first kernel release with those names) and `@idaria/plugin-ui-helpers` 0.2.2 (exact devDependencies). The toolkit type `LocalSubAgentTool` is `LocalHelperTool`. Tools, keys and behaviour are unchanged.
 - Packaging: `npm run package` now runs `tsc` itself on an empty `dist/` and stops on type errors, so the ZIP can no longer miss a module or carry files of deleted sources (byte5ai/idaria-plugin-starter#15). `npm run build` beforehand is no longer needed.
 - Build: `@idaria/plugin-api` and `@idaria/plugin-ui-helpers` from npm (exact devDependencies, ADR 0405); no idaria checkout needed. Packaging fails if the plugin-api version and the `compat.core` lower bound differ.
 - The `package.json` inside the ZIP carries no `devDependencies` (ADR 0405 §7).
